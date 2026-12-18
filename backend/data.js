@@ -1,4 +1,3 @@
-import bcrypt from 'bcryptjs';
 export const genres = ['Action', 'Comedy', 'Fantasy', 'Detective', 'Horror', 'Animation'];
 
 export const listMovieNames = ['Top picks for Movie', 'Movies for your friend Steve', 'Kid-Friendly Movies', 'Action Movies', 'Documentariy Movies', 'Classic Movies'];
@@ -6,16 +5,6 @@ export const listSeriesNames = ['Top Series', 'Crime Series', 'Sci-Fi Series', '
 
 export const data = {
   lists: [],
-  users: [
-    {
-      username: 'Admin',
-      email: 'admin@example.com',
-      password: bcrypt.hashSync('12345'),
-      isAdmin: true,
-      profilePicture: 'https://i.pravatar.cc/300',
-      myList: [],
-    },
-  ],
   content: [
     {
       //Movies

@@ -2,7 +2,6 @@ import express from 'express';
 import cors from 'cors';
 import mongoose from 'mongoose';
 import dotenv from 'dotenv';
-import seedRouter from './routes/seedRouter.js';
 import contentRouter from './routes/contentRouter.js';
 import usersRouter from './routes/usersRouter.js';
 import listsRouter from './routes/listsRouter.js';
@@ -25,7 +24,6 @@ mongoose
     console.error('Error connecting to MongoDB:', error);
   });
 
-app.use('/api/v1/seed', seedRouter);
 app.use('/api/v1/content', contentRouter);
 app.use('/api/v1/lists', listsRouter);
 app.use('/api/v1/users', usersRouter);

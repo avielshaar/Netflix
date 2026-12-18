@@ -37,10 +37,6 @@ const SignIn = () => {
       toast.error(getError(error));
     }
   };
-  const handleAutoFill = () => {
-    setEmail('admin@example.com');
-    setPassword('12345');
-  };
   return (
     <Container className='small-container'>
       <Title title='SignIn Page' />
@@ -58,7 +54,6 @@ const SignIn = () => {
         <div className='mb-3'>
           <Button type='submit'>Sign In</Button>
         </div>
-        <button onClick={handleAutoFill}>Press here to enter as test user</button>
 
         <div className='mb-3'>
           New customer? <Link to={`/signup?redirect=${redirect}`}>Create your account</Link>

@@ -24,7 +24,7 @@ Sign up with any email on the live app to see the catalog. Every content and lis
 
 `backend/data.js` holds 29 titles (15 movies, 14 series) with description, four image fields, a YouTube trailer and movie URL, duration, year, age limit, genre and an `isSeries` flag. The genres are Action, Comedy, Fantasy, Detective, Horror and Animation.
 
-Lists are not hand written. The seed script builds them: 6 movie lists and 6 series lists named in `data.js` (Top picks for Movie, Action Movies, Classic Movies, Top Series, Crime Series and so on), each filled with 7 randomly shuffled titles from the matching kind, plus "New movies" and "New series" sorted by year. That gives 14 lists, and re-seeding reshuffles them.
+Lists are not hand written. The local seed script (`backend/scripts/seed.js`) builds them: 6 movie lists and 6 series lists named in `data.js` (Top picks for Movie, Action Movies, Classic Movies, Top Series, Crime Series and so on), each filled with 7 randomly shuffled titles from the matching kind, plus "New movies" and "New series" sorted by year. That gives 14 lists, and re-running the script reshuffles them.
 
 Images and trailers point at public URLs, so a poster that disappears upstream shows as a broken image.
 
@@ -46,19 +46,18 @@ Images and trailers point at public URLs, so a poster that disappears upstream s
 | POST | `/api/v1/users/addtolist/:id` | token | Add a title to `myList` |
 | POST | `/api/v1/users/removefromlist/:id` | token | Remove a title from `myList` |
 | GET | `/api/v1/users/getMyList/:id` | token | The signed in user's list, populated |
-| GET | `/api/v1/seed` | none | Wipe and re-seed users, content and lists |
 
-Auth is a bearer token checked by `isAuth` in `backend/utils.js`. The seed route is open and destructive, so keep it off any database you care about.
+Auth is a bearer token checked by `isAuth` in `backend/utils.js`. There is no seed endpoint; catalog seeding is a local-only script (see below).
 
 ## Project layout
 
 ```
 Netflix/
 ├── backend/
-│   ├── controllers/    content, lists, users, seed
+│   ├── controllers/    content, lists, users
 │   ├── models/         Content, List, User
-│   ├── routes/         contentRouter, listsRouter, usersRouter, seedRouter
-│   ├── data.js         catalog, genre and list names, admin user
+│   ├── routes/         contentRouter, listsRouter, usersRouter
+│   ├── data.js         catalog, genre and list names
 │   ├── utils.js        JWT sign and isAuth middleware
 │   ├── index.js        Express app, Mongo connection
 │   └── vercel.json     serverless entry
@@ -82,7 +81,12 @@ npm install
 npm run dev
 ```
 
-Then open `http://localhost:8080/api/v1/seed` once to fill the database. It creates the catalog, the 14 lists, and one admin user from `data.js`.
+Then run the local-only seed script once to fill the database with the catalog and the 14 lists from `data.js`. It creates no user accounts; sign up through the app instead.
+
+```bash
+cd backend
+node scripts/seed.js
+```
 
 ```bash
 cd frontend
